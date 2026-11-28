@@ -263,7 +263,7 @@ macro_rules! define_atomic {
             }
 
             $(
-                fn _use_int_flag() {let _ = $INT 0;}
+                fn _use_int_flag() {let _ = stringify!($INT);}
 
                 pub fn apply_add(&self, val: $prim) -> $prim {
                     self.0.fetch_add(val, Self::COMPLEX_ORD)
@@ -283,7 +283,7 @@ macro_rules! define_atomic {
             )?
 
             $(
-                fn _use_bit_flag() {let _ = $BIT 0;}
+                fn _use_bit_flag() {let _ = stringify!($BIT);}
 
                 pub fn apply_and(&self, val: $prim) -> $prim {
                     self.0.fetch_and(val, Self::COMPLEX_ORD)
@@ -303,7 +303,7 @@ macro_rules! define_atomic {
             )?
 
             $(
-                fn _use_not_flag() {let _ = $NOT 0;}
+                fn _use_not_flag() {let _ = stringify!($NOT);}
 
                 pub fn apply_not(&self) -> $prim {
                     self.0.fetch_not(Self::COMPLEX_ORD)
@@ -341,7 +341,7 @@ macro_rules! define_atomic {
         impl_fmt!($wrap, Debug, Display);
 
         $(
-            const _: () = {let _ = $INT(0);};
+            const _: () = {let _ = stringify!($INT);};
 
             impl_fmt!($wrap, Binary, LowerExp, LowerHex, Octal, UpperExp, UpperHex);
 
@@ -378,16 +378,44 @@ macro_rules! define_atomic {
                 Shl::shl / ShlAssign::shl_assign;
                 Shr::shr / ShrAssign::shr_assign;
             });
+
+            // 尽量不要加更多方法了, 这只是给常用方法提供一个更简单的路径
+            impl $wrap {
+                pub fn count_ones(&self) -> u32 { self.get().count_ones() }
+                pub fn count_zeros(&self) -> u32 { self.get().count_zeros() }
+                pub fn div_euclid(&self, rhs: $prim) -> $prim { self.get().div_euclid(rhs) }
+                pub fn ilog(&self, rhs: $prim) -> u32 { self.get().ilog(rhs) }
+                pub fn ilog2(&self) -> u32 { self.get().ilog2() }
+                pub fn ilog10(&self) -> u32 { self.get().ilog10() }
+                pub fn isqrt(&self) -> $prim { self.get().isqrt() }
+                pub fn leading_ones(&self) -> u32 { self.get().leading_ones() }
+                pub fn leading_zeros(&self) -> u32 { self.get().leading_zeros() }
+                pub fn midpoint(&self, rhs: $prim) -> $prim { self.get().midpoint(rhs) }
+                pub fn pow(&self, rhs: u32) -> $prim { self.get().pow(rhs) }
+                pub fn rem_euclid(&self, rhs: $prim) -> $prim { self.get().rem_euclid(rhs) }
+                pub fn reverse_bits(&self) -> $prim { self.get().reverse_bits() }
+                pub fn rotate_left(&self, rhs: u32) -> $prim { self.get().rotate_left(rhs) }
+                pub fn rotate_right(&self, rhs: u32) -> $prim { self.get().rotate_right(rhs) }
+                pub fn trailing_ones(&self) -> u32 { self.get().trailing_ones() }
+                pub fn trailing_zeros(&self) -> u32 { self.get().trailing_zeros() }
+            }
         )?
 
         $(
-            const _: () = {let _ = $NEG(0);};
+            const _: () = {let _ = stringify!($NEG);};
 
             impl_unary!($prim, $wrap, Neg::neg);
+
+            impl $wrap {
+                pub fn is_negative(&self) -> bool { self.get().is_negative() }
+                pub fn is_positive(&self) -> bool { self.get().is_positive() }
+                pub fn abs(&self) -> $prim { self.get().abs() }
+                pub fn signum(&self) -> $prim { self.get().signum() }
+            }
         )?
 
         $(
-            const _: () = {let _ = $BIT(0);};
+            const _: () = {let _ = stringify!($BIT);};
 
             impl_unary!($prim, $wrap, Not::not);
 
@@ -540,5 +568,8 @@ mod tests {
         let _f = relaxed::AtomicI8::not;
         let _f = relaxed::AtomicU8::not;
         let _f = relaxed::AtomicU8::apply_and;
+        let _f = relaxed::AtomicU8::ilog;
+        let _f = relaxed::AtomicI8::ilog;
+        let _f = relaxed::AtomicI8::abs;
     }
 }
