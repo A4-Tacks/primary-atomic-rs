@@ -208,6 +208,7 @@ macro_rules! define_atomic {
         $(, bit$BIT:tt)?
         // 嘿, 这简直是 C 预处理器!
     ) => {
+        #[doc = concat!("Use [`Ordering::", stringify!($ordering), "`] ordering.")]
         #[repr(transparent)]
         #[derive(Default)]
         pub struct $wrap($atomic);
@@ -467,6 +468,7 @@ pub trait PrimaryAtomic: Deref + DerefMut + fmt::Debug
 
 macro_rules! define_module {
     ($name:ident, $ordering:ident) => {
+        #[doc = concat!("Use [`Ordering::", stringify!($ordering), "`] ordering.")]
         pub mod $name {
             use super::*;
 
