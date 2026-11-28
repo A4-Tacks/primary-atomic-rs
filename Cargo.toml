@@ -2,5 +2,16 @@
 name = "primary-atomic"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.63"
+
+authors = ["A4-Tacks <wdsjxhno1001@163.com>"]
+keywords = ["no_std", "atomic", "primary", "clone"]
+categories = ["no-std", "no-std::no-alloc"]
+description = "Mixing primary integers and atomics, with both methods and behaviors"
+
+license = "MIT"
+repository = "https://github.com/A4-Tacks/primary-atomic-rs"
+
+readme = "README.md"
 
 [dependencies]
