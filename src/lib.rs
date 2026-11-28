@@ -241,6 +241,13 @@ macro_rules! define_atomic {
                 Self(<$atomic>::new(v))
             }
 
+            pub fn try_from_raw<T>(value: T) -> Result<Self, <$prim as TryFrom<T>>::Error>
+            where
+                $prim: TryFrom<T>,
+            {
+                Ok(Self::new(value.try_into()?))
+            }
+
             pub fn get(&self) -> $prim {
                 self.0.load(Self::LOAD_ORD)
             }
@@ -487,6 +494,9 @@ mod tests {
         let _ = format_args!("{num}");
         let _ = format_args!("{num:?}");
         let _ = format_args!("{num:x}");
+
+        let _ = relaxed::AtomicU32::from(2u8); // mixed 'From'
+        let _ = relaxed::AtomicU32::try_from_raw(2i128); // mixed wrapped try-from
     }
 
     #[test]
