@@ -1,6 +1,7 @@
 #![no_std]
 #![doc = include_str!("../README.md")]
 #![allow(clippy::partialeq_ne_impl)]
+#![cfg_attr(docsrs, feature(doc_cfg))]
 
 use core::{
     sync::atomic::{self, Ordering},
@@ -397,6 +398,7 @@ macro_rules! define_atomic {
         )?
 
         #[cfg(feature = "serde")]
+        #[cfg_attr(docsrs, doc(cfg(feature = "serde")))]
         impl<'de> serde::Deserialize<'de> for $wrap {
             fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
             where
@@ -407,6 +409,7 @@ macro_rules! define_atomic {
             }
         }
         #[cfg(feature = "serde")]
+        #[cfg_attr(docsrs, doc(cfg(feature = "serde")))]
         impl serde::Serialize for $wrap {
             fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
             where
@@ -416,6 +419,7 @@ macro_rules! define_atomic {
             }
         }
         #[cfg(feature = "arbitrary")]
+        #[cfg_attr(docsrs, doc(cfg(feature = "arbitrary")))]
         impl<'a> arbitrary::Arbitrary<'a> for $wrap {
             fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> Result<Self, arbitrary::Error> {
                 let num = $prim::arbitrary(u)?;
