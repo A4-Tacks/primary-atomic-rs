@@ -1,5 +1,6 @@
 #![no_std]
-#[doc = include_str!("../README.md")]
+#![doc = include_str!("../README.md")]
+#![allow(clippy::partialeq_ne_impl)]
 
 use core::{
     sync::atomic::{self, Ordering},

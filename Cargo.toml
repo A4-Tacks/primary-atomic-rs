@@ -2,7 +2,7 @@
 name = "primary-atomic"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.63"
+rust-version = "1.81"
 
 authors = ["A4-Tacks <wdsjxhno1001@163.com>"]
 keywords = ["no_std", "atomic", "primary", "clone"]

@@ -2,7 +2,7 @@ Mixing primary integers and atomics, with both methods and behaviors
 
 Examples
 -------------------------------------------------------------------------------
-[`AtomicU32`] without [`Clone`] etc implement, can't compile:
+[`AtomicU32`](atomic::AtomicU32) without [`Clone`] etc implement, can't compile:
 
 ```rust,compile_fail
 #[derive(Clone)]
@@ -11,7 +11,7 @@ struct Data {
 }
 ```
 
-Use [`primary_atomic`], implemented more traits, similar to primary [`u32`]:
+Use [`primary_atomic`](crate), implemented more traits, similar to primary [`u32`]:
 
 ```rust
 #[derive(Clone)]
