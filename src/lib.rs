@@ -395,6 +395,33 @@ macro_rules! define_atomic {
                 BitXor::bitxor / BitXorAssign::bitxor_assign;
             });
         )?
+
+        #[cfg(feature = "serde")]
+        impl<'de> serde::Deserialize<'de> for $wrap {
+            fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+            where
+                D: serde::Deserializer<'de>
+            {
+                let x = $prim::deserialize(deserializer)?;
+                Ok($wrap::new(x))
+            }
+        }
+        #[cfg(feature = "serde")]
+        impl serde::Serialize for $wrap {
+            fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+            where
+                S: serde::Serializer
+            {
+                self.get().serialize(serializer)
+            }
+        }
+        #[cfg(feature = "arbitrary")]
+        impl<'a> arbitrary::Arbitrary<'a> for $wrap {
+            fn arbitrary(u: &mut arbitrary::Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+                let num = $prim::arbitrary(u)?;
+                Ok(Self::new(num))
+            }
+        }
     };
 }
 
