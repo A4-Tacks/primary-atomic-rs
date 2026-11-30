@@ -49,6 +49,7 @@ struct Data {
 | `AtomicU8::new(2)`                                | `AtomicU8::new(2)`                                |
 | `num.fetch_add(2, Ordering::Relaxed)`             | `num.apply_add(2)`                                |
 | `*num.get_mut() += 2`                             | `num += 2`                                        |
+| `num.load(Ordering::Relaxed) + 2`                 | `num + 2`                                         |
 | `AtomicU8::new(num.load(Ordering::Relaxed))`      | `num.clone()`                                     |
 | `format!("{:x}", num.load(Ordering::Relaxed))`    | `format!("{num:x}")`                              |
 | `num.parse::<u8>().map(AtomicU8::new)`            | `num.parse::<AtomicU8>()`                         |
